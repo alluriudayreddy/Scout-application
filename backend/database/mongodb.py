@@ -26,11 +26,8 @@ try:
     if ssl_context:
         client = MongoClient(
             Config.MONGODB_URI,
-            tls=True,
-            tlsAllowInvalidCertificates=True,
-            tlsAllowInvalidHostnames=True,
-            serverSelectionTimeoutMS=5000,
-            tlsCAFile=certifi.where()
+            tls=ssl_context,
+            serverSelectionTimeoutMS=5000
         )
     else:
         client = MongoClient(

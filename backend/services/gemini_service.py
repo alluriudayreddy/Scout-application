@@ -47,7 +47,7 @@ class GeminiService:
 
     def generate(self, prompt: str, temperature: Optional[float] = None) -> str:
         """Generate text from a prompt string with retry logic."""
-        last_error: Exception | None = None
+        last_error: Optional[Exception] = None
         for attempt in range(self.MAX_RETRIES):
             try:
                 model = self.get_llm(temperature) if temperature is not None else self.llm
